@@ -1,0 +1,7 @@
+{
+  "name": "gentlemind",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

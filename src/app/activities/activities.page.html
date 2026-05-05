@@ -1,0 +1,59 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="activities-toolbar">
+    <ion-buttons slot="start">
+      <ion-button fill="clear" routerLink="/home">
+        <ion-icon slot="icon-only" name="chevron-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Activities</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [scrollY]="false" class="activities-content">
+  <div class="categories-scroll">
+    <div class="categories">
+      <button
+        *ngFor="let cat of categories"
+        class="chip"
+        [class.active]="cat === activeCategory"
+        (click)="activeCategory = cat"
+      >
+        {{ cat }}
+      </button>
+    </div>
+  </div>
+
+  <div class="mood-grid">
+    <button
+      *ngFor="let mood of moods"
+      class="mood-card"
+      [style.background]="mood.bg"
+      (click)="activeCategory = mood.category"
+    >
+      <ion-icon [name]="mood.icon"></ion-icon>
+      <span>{{ mood.label }}</span>
+    </button>
+  </div>
+
+  <p class="all-workouts-label">{{ activeCategory }}</p>
+
+  <div class="workouts-scroll">
+    <!-- ✅ Added [routerLink] and cursor style for navigation -->
+    <article
+      *ngFor="let w of filteredWorkouts"
+      class="workout-card"
+      [routerLink]="w.route"
+      style="cursor: pointer"
+    >
+      <div class="workout-header">
+        <span *ngIf="w.badge" class="brand-badge">
+          <ion-icon name="shield"></ion-icon>
+        </span>
+        <h2>{{ w.title }}</h2>
+      </div>
+
+      <p class="workout-desc">{{ w.desc }}</p>
+      <img [src]="w.image" alt="" class="workout-img" />
+    </article>
+  </div>
+</ion-content>

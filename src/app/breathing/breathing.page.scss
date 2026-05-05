@@ -1,0 +1,246 @@
+:host {
+  --gm-text: #ffffff;
+  --gm-muted: rgba(255, 255, 255, 0.85);
+  --gm-border: rgba(255, 255, 255, 0.25);
+  --gm-card: rgba(255, 255, 255, 0.15);
+  --gm-accent: #5fa9b3;
+  --gm-accent-glow: #7cc4cd;
+}
+
+ion-content {
+  --background: #2a4a55;
+}
+
+.gm-logo-img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.gm-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image: url("https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=70");
+  background-size: cover;
+  background-position: center;
+}
+
+.gm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(120, 160, 170, 0.25),
+    rgba(60, 90, 100, 0.55)
+  );
+}
+
+.gm-shell {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 24px 22px 32px;
+  color: var(--gm-text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* HEADER */
+.gm-header {
+  position: relative;
+  height: 56px;
+  margin-bottom: 16px;
+}
+
+/* BACK BUTTON — matches mood page */
+.gm-back {
+  position: absolute;
+  top: 18px;
+  left: -5px;
+
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  background: transparent;
+  border: none;
+  color: var(--gm-muted);
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  ion-icon {
+    font-size: 16px;
+  }
+}
+
+/* CENTER LOGO */
+.gm-logo {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  font-weight: 600;
+  font-size: 18px;
+
+  ion-icon {
+    font-size: 20px;
+    color: #8bd49a;
+  }
+}
+
+/* MENU BUTTON */
+.gm-menu-btn {
+  position: absolute;
+  top: 18px;
+  right: 0px;
+
+  background: transparent;
+  color: var(--gm-text);
+  border: none;
+  padding: 8px;
+  border-radius: 999px;
+  cursor: pointer;
+
+  ion-icon {
+    font-size: 22px;
+  }
+}
+
+.gm-title-wrap {
+  text-align: center;
+  margin-bottom: 8px;
+
+  .gm-title {
+    font-size: 30px;
+    font-weight: 700;
+    margin: 0;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  }
+
+  .gm-subtitle {
+    margin: 6px 0 0;
+    color: var(--gm-muted);
+    font-size: 14px;
+  }
+}
+
+.gm-circle-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 32px 0;
+}
+
+.gm-circle {
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 255, 255, 0.15) 70%,
+    rgba(255, 255, 255, 0.05)
+  );
+  box-shadow:
+    0 0 60px 10px rgba(255, 255, 255, 0.25),
+    inset 0 0 40px rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 1s ease-in-out;
+
+  .gm-circle-inner {
+    text-align: center;
+  }
+
+  .gm-phase {
+    font-size: 22px;
+    font-weight: 600;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  .gm-time {
+    font-size: 30px;
+    font-weight: 700;
+    margin-top: 6px;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.gm-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.gm-step {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--gm-card);
+  border: 1px solid var(--gm-border);
+  border-radius: 16px;
+  padding: 12px 18px;
+  font-size: 14px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition:
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+
+  .step-label {
+    font-weight: 500;
+  }
+
+  .step-secs {
+    color: var(--gm-muted);
+  }
+
+  &.active {
+    border-color: var(--gm-accent-glow);
+    box-shadow: 0 0 0 2px rgba(124, 196, 205, 0.5);
+  }
+}
+
+.gm-finish {
+  width: 100%;
+  background: linear-gradient(135deg, var(--gm-accent), var(--gm-accent-glow));
+  color: #fff;
+  font-weight: 600;
+  font-size: 16px;
+  border: none;
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 10px 24px -10px rgba(95, 169, 179, 0.7);
+  cursor: pointer;
+  transition:
+    filter 0.2s ease,
+    transform 0.1s ease;
+  margin-top: auto;
+
+  &:hover {
+    filter: brightness(1.08);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}

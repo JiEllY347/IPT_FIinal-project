@@ -1,0 +1,70 @@
+<ion-content [fullscreen]="true" class="gratitude-bg">
+  <div class="page">
+    <header class="topbar">
+      <button
+        class="back-btn"
+        aria-label="Back"
+        type="button"
+        (click)="goBack()"
+      >
+        <ion-icon name="chevron-back"></ion-icon>
+      </button>
+      <h1 class="brand"></h1>
+    </header>
+
+    <h2 class="page-title">Daily Gratitude</h2>
+
+    <section class="entries">
+      <article class="entry-card" *ngFor="let entry of entries; let i = index">
+        <p class="entry-date">{{ entry.date }}</p>
+        <h3 class="entry-title">{{ entry.title }}</h3>
+        <p class="entry-body" *ngIf="i === 0 && entry.body">{{ entry.body }}</p>
+      </article>
+    </section>
+  </div>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button class="add-fab" (click)="openModal()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <ion-modal
+    [isOpen]="isModalOpen"
+    (didDismiss)="closeModal()"
+    [initialBreakpoint]="0.6"
+    [breakpoints]="[0, 0.6, 0.95]"
+  >
+    <ng-template>
+      <div class="sheet">
+        <div class="sheet-header">
+          <h3>New Gratitude</h3>
+          <button
+            class="close-btn"
+            (click)="closeModal()"
+            aria-label="Close"
+            type="button"
+          >
+            <ion-icon name="close"></ion-icon>
+          </button>
+        </div>
+
+        <input
+          class="sheet-input"
+          [(ngModel)]="draftTitle"
+          placeholder="What are you grateful for?"
+        />
+        <textarea
+          class="sheet-textarea"
+          [(ngModel)]="draftBody"
+          placeholder="Add a few words... (optional)"
+          rows="3"
+        ></textarea>
+
+        <button class="save-btn" (click)="addEntry()" type="button">
+          Save
+        </button>
+      </div>
+    </ng-template>
+  </ion-modal>
+</ion-content>

@@ -1,0 +1,62 @@
+<ion-content fullscreen>
+  <div class="screen">
+    <div class="login-card">
+      <!-- Logo Image -->
+      <div class="logo-mark">
+        <img src="assets/img/greeyn.png" alt="Logo" />
+      </div>
+
+      <h1>GENTLEMIND</h1>
+      <p class="tagline">Your safe space for emotional well-being</p>
+
+      <h2>Welcome!</h2>
+
+      <form (ngSubmit)="login()">
+        <label>E-mail</label>
+        <input
+          type="email"
+          [(ngModel)]="email"
+          name="email"
+          required
+          placeholder="Enter your email"
+        />
+
+        <label>Password</label>
+        <input
+          type="password"
+          [(ngModel)]="password"
+          name="password"
+          required
+          placeholder="Enter your password"
+        />
+
+        <!-- Error message when fields are empty -->
+        <div class="error-message" *ngIf="showError && (!email || !password)">
+          Please fill in both email and password fields.
+        </div>
+
+        <div class="links">
+          <span>New to GentleMind?</span>
+          <button type="button" (click)="signUp()">Sign up</button>
+          <button type="button" (click)="forgotPassword()">
+            Forgot Password?
+          </button>
+        </div>
+
+        <button
+          class="login-btn"
+          type="submit"
+          [disabled]="!email || !password"
+          [class.btn-disabled]="!email || !password"
+        >
+          Log in
+        </button>
+      </form>
+
+      <!-- Bottom Illustration -->
+      <div class="bottom-illustration">
+        <img src="assets/img/Learning-bro.png" alt="Illustration" />
+      </div>
+    </div>
+  </div>
+</ion-content>

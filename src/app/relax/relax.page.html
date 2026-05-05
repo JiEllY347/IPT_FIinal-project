@@ -1,0 +1,273 @@
+<ion-content [fullscreen]="true" class="relax-page">
+  <div class="page-shell">
+    <div class="top-bar">
+      <button
+        class="back-btn"
+        aria-label="Back"
+        type="button"
+        (click)="goBack()"
+      >
+        <ion-icon name="chevron-back-outline"></ion-icon>
+      </button>
+
+      <div class="title">Relax</div>
+
+      <div class="top-spacer"></div>
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-icon-wrap">
+        <ion-icon name="musical-notes"></ion-icon>
+      </div>
+
+      <div class="hero-text">
+        Relax your mind and body with calming exercises.
+      </div>
+    </div>
+
+    <div class="section-title">Calm Exercises</div>
+
+    <div class="exercise-panel">
+      <div class="exercise-grid">
+        <div
+          class="exercise-card"
+          role="button"
+          tabindex="0"
+          (click)="goToBreathing()"
+        >
+          <div class="exercise-art art-breathing">
+            <img src="assets/img/breath.png" />
+          </div>
+          <h4>Guided Breathing</h4>
+          <p>Follow a breathing course</p>
+        </div>
+
+        <div
+          class="exercise-card"
+          role="button"
+          tabindex="0"
+          (click)="goToGentleStretch()"
+        >
+          <div class="exercise-art art-stretching">
+            <img src="assets/img/Stretching_exercises.png" />
+          </div>
+          <h4>Gentle Stretching</h4>
+          <p>Release your body</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title lower">Calm Music</div>
+
+    <div class="sound-list">
+      <div
+        class="sound-item"
+        (click)="playSound('assets/audio/gonna-be-okay.mp3')"
+      >
+        <div class="sound-thumb thumb-forest">
+          <div class="play-badge">
+            {{ currentSrc === 'assets/audio/gonna-be-okay.mp3' && isPlaying ?
+            '⏸' : '▶' }}
+          </div>
+        </div>
+        <div class="sound-name">Gonna Be Ok</div>
+      </div>
+
+      <div class="sound-item" (click)="playSound('assets/audio/rescue.mp3')">
+        <div class="sound-thumb thumb-ocean">
+          <div class="play-badge">
+            {{ currentSrc === 'assets/audio/rescue.mp3' && isPlaying ? '⏸' : '▶'
+            }}
+          </div>
+        </div>
+        <div class="sound-name">Rescue</div>
+      </div>
+
+      <div
+        class="sound-item"
+        (click)="playSound('assets/audio/lord-i-need-you.mp3')"
+      >
+        <div class="sound-thumb thumb-rain">
+          <div class="play-badge">
+            {{ currentSrc === 'assets/audio/lord-i-need-you.mp3' && isPlaying ?
+            '⏸' : '▶' }}
+          </div>
+        </div>
+        <div class="sound-name">Lord I need You</div>
+      </div>
+
+      <div
+        class="sound-item"
+        (click)="playSound('assets/audio/flower-day.mp3')"
+      >
+        <div class="sound-thumb thumb-rain">
+          <div class="play-badge">
+            {{ currentSrc === 'assets/audio/flower-day.mp3' && isPlaying ? '⏸' :
+            '▶' }}
+          </div>
+        </div>
+        <div class="sound-name">Flower Day</div>
+      </div>
+
+      <div class="sound-item" (click)="playSound('assets/audio/oceans.mp3')">
+        <div class="sound-thumb thumb-rain">
+          <div class="play-badge">
+            {{ currentSrc === 'assets/audio/oceans.mp3' && isPlaying ? '⏸' : '▶'
+            }}
+          </div>
+        </div>
+        <div class="sound-name">Oceans</div>
+      </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <div class="bottom-nav">
+      <button class="nav-item" type="button" (click)="goHome()">
+        <ion-icon name="home-outline"></ion-icon>
+        <span>Home</span>
+      </button>
+
+      <button class="nav-item" type="button" (click)="goJournal()">
+        <ion-icon name="book-outline"></ion-icon>
+        <span>Journal</span>
+      </button>
+
+      <button class="nav-item active" type="button" (click)="goRelax()">
+        <ion-icon src="assets/icon/lotus.svg"></ion-icon>
+        <span>Relax</span>
+      </button>
+
+      <button class="nav-item" type="button" (click)="goProfile()">
+        <ion-icon name="person-outline"></ion-icon>
+        <span>Profile</span>
+      </button>
+    </div>
+
+    <!-- Floating Message Button -->
+    <button class="msg-fab" type="button" (click)="toggleMessages()">
+      <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
+      <span class="msg-fab-badge" *ngIf="unreadCount > 0"
+        >{{ unreadCount }}</span
+      >
+    </button>
+
+    <!-- Mini Message Panel (slide-up) -->
+    <div class="msg-panel" [class.open]="msgPanelOpen">
+      <div class="msg-panel-header">
+        <span class="msg-panel-title">Messages</span>
+        <button class="msg-close-btn" type="button" (click)="toggleMessages()">
+          <ion-icon name="chevron-down-outline"></ion-icon>
+        </button>
+      </div>
+
+      <div class="msg-thread-list" *ngIf="!activeThread">
+        <div
+          class="msg-thread"
+          *ngFor="let thread of messageThreads"
+          (click)="openThread(thread)"
+          [class.unread]="thread.unread"
+          [class.ai-thread]="thread.isAI"
+        >
+          <div
+            class="msg-avatar"
+            [class.ai-avatar]="thread.isAI"
+            [style.background]="thread.isAI ? null : thread.avatarColor"
+          >
+            {{ thread.initials }}
+          </div>
+
+          <div class="msg-thread-info">
+            <div class="msg-thread-name">
+              {{ thread.name }}
+              <span class="ai-badge" *ngIf="thread.isAI">AI</span>
+            </div>
+            <div class="msg-thread-preview">{{ thread.lastMessage }}</div>
+          </div>
+          <div class="msg-thread-meta">
+            <span class="msg-thread-time">{{ thread.time }}</span>
+            <span class="msg-unread-dot" *ngIf="thread.unread"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inline chat view -->
+      <div class="msg-chat-view" *ngIf="activeThread">
+        <div class="msg-chat-header">
+          <button class="msg-back-btn" type="button" (click)="closeThread()">
+            <ion-icon name="arrow-back-outline"></ion-icon>
+          </button>
+          <div
+            class="msg-avatar msg-chat-avatar"
+            [class.ai-avatar]="activeThread.isAI"
+            [style.background]="activeThread.isAI ? null : activeThread.avatarColor"
+          >
+            {{ activeThread.initials }}
+          </div>
+          <div class="msg-chat-title-wrap">
+            <span class="msg-chat-name">{{ activeThread.name }}</span>
+            <span class="ai-online" *ngIf="activeThread.isAI">
+              <span class="ai-online-dot"></span> emotion-aware
+            </span>
+          </div>
+        </div>
+
+        <div class="msg-chat-body" #chatBody>
+          <ng-container *ngFor="let msg of activeThread.messages">
+            <div class="msg-bubble" [class.mine]="msg.mine">
+              {{ msg.text }}
+
+              <div
+                class="emotion-badge"
+                *ngIf="msg.mine && msg.emotion"
+                [style.background]="msg.emotion.color + '22'"
+                [style.border-color]="msg.emotion.color + '55'"
+                [style.color]="msg.emotion.color"
+              >
+                {{ msg.emotion.emoji }} {{ msg.emotion.dominant }}
+                <span class="emotion-score">
+                  {{ (msg.emotion.score * 100).toFixed(0) }}%
+                </span>
+              </div>
+            </div>
+          </ng-container>
+
+          <!-- AI typing indicator -->
+          <div
+            class="msg-bubble ai-typing"
+            *ngIf="isAiTyping && !!activeThread.isAI"
+          >
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+          </div>
+        </div>
+
+        <div class="msg-chat-input-row">
+          <input
+            class="msg-input"
+            type="text"
+            [placeholder]="activeThread.isAI ? 'Share how you\'re feeling…' : 'Type a message…'"
+            [(ngModel)]="draftMessage"
+            (keyup.enter)="sendMessage()"
+            [disabled]="isAiTyping && !!activeThread.isAI"
+          />
+          <button
+            class="msg-send-btn"
+            type="button"
+            (click)="sendMessage()"
+            [disabled]="isAiTyping && !!activeThread.isAI"
+          >
+            <ion-icon name="send-outline"></ion-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Backdrop -->
+    <div
+      class="msg-backdrop"
+      *ngIf="msgPanelOpen"
+      (click)="toggleMessages()"
+    ></div>
+  </div>
+</ion-content>

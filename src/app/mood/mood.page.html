@@ -1,0 +1,83 @@
+<ion-content [fullscreen]="true">
+  <div class="gm-bg"></div>
+
+  <div class="gm-shell">
+    <header class="gm-header">
+      <button
+        class="gm-back"
+        (click)="goBack()"
+        aria-label="Go back"
+        type="button"
+      >
+        <ion-icon name="arrow-back-outline"></ion-icon>
+        <span>Back</span>
+      </button>
+
+      <div class="gm-logo">
+        <img src="assets/img/greeyn.png" class="gm-logo-img" />
+        <span>GentleMind</span>
+      </div>
+
+      <button class="gm-menu-btn" (click)="menuOpen = true" aria-label="Menu">
+        <ion-icon name="menu-outline"></ion-icon>
+      </button>
+    </header>
+
+    <h1 class="gm-title">How are you feeling today?</h1>
+    <p class="gm-subtitle">
+      Your feelings matter
+      <ion-icon name="checkmark-circle" color="success"></ion-icon>
+    </p>
+
+    <div class="gm-grid">
+      <button
+        *ngFor="let m of moods"
+        class="gm-mood"
+        [class.active]="selected === m.id"
+        (click)="selected = m.id"
+      >
+        <span class="emoji">{{ m.emoji }}</span>
+        <span class="label">{{ m.label }}</span>
+      </button>
+    </div>
+
+    <textarea
+      class="gm-textarea"
+      placeholder="Write how you feel..."
+      rows="3"
+      [(ngModel)]="note"
+    ></textarea>
+
+    <button class="gm-save" [disabled]="!selected" (click)="saveMood()">
+      Save Mood
+    </button>
+
+    <div class="gm-history">
+      <p class="gm-empty" *ngIf="entries.length === 0">
+        No entries yet — your journey begins today 🌱
+      </p>
+      <div class="row" *ngFor="let e of entries.slice(0, 5)">
+        <span class="day">{{ formatDay(e.date) }}:</span>
+        <span class="emoji-sm">{{ e.emoji }}</span>
+        <span class="label">{{ e.label }}</span>
+        <span class="note" *ngIf="e.note">— {{ e.note }}</span>
+      </div>
+    </div>
+  </div>
+
+  <ion-toast
+    [isOpen]="toastOpen"
+    message="Mood saved 🌿"
+    [duration]="1600"
+    position="top"
+    color="success"
+    (didDismiss)="toastOpen = false"
+  ></ion-toast>
+
+  <ion-action-sheet
+    [isOpen]="menuOpen"
+    header="GentleMind"
+    [buttons]="actionButtons"
+    (didDismiss)="menuOpen = false"
+  ></ion-action-sheet>
+</ion-content>

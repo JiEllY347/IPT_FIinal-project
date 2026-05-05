@@ -1,0 +1,82 @@
+<ion-content fullscreen class="gentle-bg">
+  <div class="screen">
+    <div class="brand">
+      <div class="logo">
+        <img src="assets/img/greeyn.png" alt="GentleMind Logo" />
+      </div>
+
+      <h1>GentleMind</h1>
+      <p>Your safe space for peace and healing</p>
+    </div>
+
+    <div class="card">
+      <h2>Create your account</h2>
+      <p class="subtitle">Start your journey to a calmer, happier you.</p>
+
+      <ion-item lines="none">
+        <ion-icon name="person" slot="start"></ion-icon>
+        <ion-input
+          [(ngModel)]="form.fullName"
+          placeholder="User Name"
+          (ionInput)="onInputChange()"
+        >
+        </ion-input>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-icon name="mail" slot="start"></ion-icon>
+        <ion-input
+          [(ngModel)]="form.email"
+          type="email"
+          placeholder="Email Address"
+          (ionInput)="onInputChange()"
+        >
+        </ion-input>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-icon name="lock-closed" slot="start"></ion-icon>
+        <ion-input
+          [(ngModel)]="form.password"
+          type="password"
+          placeholder="Password"
+          (ionInput)="onInputChange()"
+        >
+        </ion-input>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-icon name="lock-closed" slot="start"></ion-icon>
+        <ion-input
+          [(ngModel)]="form.confirmPassword"
+          type="password"
+          placeholder="Confirm Password"
+          (ionInput)="onInputChange()"
+        >
+        </ion-input>
+      </ion-item>
+
+      <!-- Error messages -->
+      <div class="error-message" *ngIf="showEmptyFieldsError">
+        Please fill in all fields.
+      </div>
+      <div class="error-message" *ngIf="showPasswordMismatchError">
+        Passwords do not match.
+      </div>
+
+      <ion-button
+        expand="block"
+        class="create-btn"
+        (click)="createAccount()"
+        [disabled]="!isFormValid"
+      >
+        Create Account
+      </ion-button>
+
+      <p class="login-text">
+        Already have an account?
+        <a role="button" tabindex="0" (click)="goToLogin()">Login</a>
+      </p>
+    </div>
+  </div>
+</ion-content>

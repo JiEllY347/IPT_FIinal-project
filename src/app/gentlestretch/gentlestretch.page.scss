@@ -1,0 +1,582 @@
+:host {
+  --brand: #3f7a3a;
+  --brand-dark: #2c5a28;
+  --brand-light: #a7d9b2;
+  --card-bg: rgba(255, 255, 255, 0.95);
+  --text: #1f2a1d;
+  --muted: #6b7a68;
+}
+
+.stretch-page {
+  --background: #000;
+}
+
+/* =========================
+   INTRO / START PAGE
+========================= */
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 62vh;
+  min-height: 460px;
+  overflow: hidden;
+}
+
+.gm-logo-img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.28) 0%,
+    rgba(0, 0, 0, 0.05) 40%,
+    rgba(0, 0, 0, 0.62) 100%
+  );
+}
+
+.transparent-toolbar {
+  --background: transparent;
+  --color: #ffffff;
+  --border-width: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.brand {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.brand ion-icon {
+  font-size: 20px;
+}
+
+.title-block {
+  position: absolute;
+  top: 64px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  z-index: 1;
+  color: #ffffff;
+  padding: 0 24px;
+}
+
+.title-block h1 {
+  font-size: clamp(30px, 9vw, 40px);
+  font-weight: 800;
+  margin: 0;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.42);
+}
+
+.title-block p {
+  margin: 6px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+}
+
+.bottom-stack {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16px 20px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.18));
+}
+
+.exercise-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 11px;
+}
+
+.exercise-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(8px);
+  border-radius: 18px;
+  padding: 12px 8px;
+  text-align: center;
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.35);
+}
+
+.exercise-card .thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  margin: 0 auto 8px;
+  overflow: hidden;
+  background: #d8ead4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.exercise-card .thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.exercise-card .name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+  line-height: 1.15;
+}
+
+.exercise-card .duration {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 2px 0 0;
+}
+
+.cta {
+  --background: linear-gradient(180deg, #4a8c44, var(--brand-dark));
+  --background-activated: var(--brand-dark);
+  --background-hover: var(--brand-dark);
+  --color: #ffffff;
+  --border-radius: 18px;
+  --padding-top: 18px;
+  --padding-bottom: 18px;
+  --box-shadow: 0 10px 30px -8px rgba(44, 90, 40, 0.55);
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.2px;
+  margin: 0;
+  text-transform: none;
+}
+
+.gm-back {
+  position: absolute;
+  top: 18px;
+  left: 12px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  border: none;
+  color: #ffffff;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  width: fit-content;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  &:active {
+    transform: scale(0.96);
+  }
+
+  ion-icon {
+    font-size: 16px;
+  }
+}
+
+/* =========================
+   ACTIVE SESSION SCREEN
+========================= */
+
+.session-screen,
+.complete-screen {
+  min-height: 100%;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  color: #ffffff;
+}
+
+.session-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.session-overlay,
+.complete-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 38, 25, 0.55) 0%,
+    rgba(10, 55, 31, 0.74) 52%,
+    rgba(5, 31, 20, 0.95) 100%
+  );
+  backdrop-filter: blur(2px);
+}
+
+.session-header {
+  position: relative;
+  z-index: 2;
+  padding: 24px 22px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Back button inside session/complete screens */
+.session-back {
+  position: static;
+  flex-shrink: 0;
+}
+
+.session-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.session-brand img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.menu-btn {
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+}
+
+.session-content {
+  position: relative;
+  z-index: 2;
+  min-height: calc(100vh - 70px);
+  padding: 18px 26px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.session-content h1 {
+  margin: 8px 0 4px;
+  font-size: clamp(30px, 9vw, 42px);
+  font-weight: 800;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.session-duration {
+  margin: 0 0 24px;
+  font-size: clamp(15px, 4.4vw, 18px);
+  font-weight: 600;
+}
+
+.pose-circle {
+  width: clamp(118px, 36vw, 160px);
+  height: clamp(118px, 36vw, 160px);
+  border-radius: 50%;
+  background: rgba(255, 239, 189, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 26px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+/* ✅ Fix: fill the circle with object-fit cover */
+.pose-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.timer-ring {
+  width: clamp(175px, 52vw, 230px);
+  height: clamp(175px, 52vw, 230px);
+  border-radius: 50%;
+  position: relative;
+  margin-bottom: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timer-ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: rgba(255, 255, 255, 0.16);
+  stroke: rgba(255, 255, 255, 0.3);
+  stroke-width: 6;
+}
+
+.ring-progress {
+  fill: transparent;
+  stroke: #d9ffe5;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 339.292;
+  transition: stroke-dashoffset 0.4s ease;
+  filter: drop-shadow(0 0 6px rgba(217, 255, 229, 0.5));
+}
+
+.timer-text {
+  width: 78%;
+  height: 78%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.14) 72%
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    inset 0 0 18px rgba(255, 255, 255, 0.25),
+    0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.timer-text h2 {
+  margin: 0;
+  font-size: clamp(30px, 9vw, 40px);
+  font-weight: 800;
+}
+
+.timer-text p {
+  margin: 4px 0 0;
+  max-width: 130px;
+  font-size: clamp(18px, 5.5vw, 24px);
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.instruction {
+  margin: 0 0 22px;
+  max-width: 280px;
+  font-size: clamp(15px, 4.2vw, 17px);
+  line-height: 1.35;
+  font-weight: 500;
+  text-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+.session-actions {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.pause-btn,
+.next-btn,
+.done-btn {
+  border: none;
+  border-radius: 8px;
+  min-height: 50px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.pause-btn {
+  background: linear-gradient(135deg, #b7ead9, #6ab9a3);
+}
+
+.next-btn {
+  background: linear-gradient(135deg, #2c8b7b, #0b594e);
+}
+
+.pause-btn:active,
+.next-btn:active,
+.done-btn:active {
+  transform: scale(0.96);
+}
+
+/* =========================
+   COMPLETE SCREEN
+========================= */
+
+.complete-content {
+  position: relative;
+  z-index: 2;
+  min-height: calc(100vh - 70px);
+  padding: 40px 26px 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #ffffff;
+}
+
+.complete-pose {
+  width: clamp(180px, 58vw, 260px);
+  height: clamp(260px, 78vw, 360px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.complete-pose img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.complete-content h1 {
+  margin: 0 0 12px;
+  font-size: clamp(30px, 9vw, 42px);
+  line-height: 1.05;
+  font-weight: 800;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.complete-content p {
+  margin: 0 0 18px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.leaf-badge {
+  font-size: 38px;
+  margin-bottom: 24px;
+}
+
+.done-btn {
+  width: min(100%, 280px);
+  background: linear-gradient(135deg, #6ad69c, #168a5b);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 380px) {
+  .hero {
+    min-height: 430px;
+  }
+
+  .bottom-stack {
+    padding: 14px 16px 24px;
+  }
+
+  .exercise-grid {
+    gap: 9px;
+  }
+
+  .exercise-card {
+    border-radius: 15px;
+    padding: 10px 6px;
+  }
+
+  .exercise-card .thumb {
+    width: 50px;
+    height: 50px;
+  }
+
+  .exercise-card .name {
+    font-size: 12px;
+  }
+
+  .exercise-card .duration {
+    font-size: 11px;
+  }
+
+  .session-header {
+    padding: 20px 18px 0;
+  }
+
+  .session-content {
+    padding: 16px 20px 22px;
+  }
+
+  .session-content h1 {
+    font-size: 30px;
+  }
+
+  .session-duration {
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+
+  .pose-circle {
+    margin-bottom: 22px;
+  }
+
+  .timer-ring {
+    margin-bottom: 22px;
+  }
+
+  .instruction {
+    font-size: 15px;
+  }
+
+  .pause-btn,
+  .next-btn,
+  .done-btn {
+    min-height: 46px;
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 768px) {
+  .stretch-page {
+    --background: #182217;
+  }
+
+  .hero,
+  .session-screen,
+  .complete-screen {
+    width: min(100vw, 430px);
+    margin: 0 auto;
+  }
+}

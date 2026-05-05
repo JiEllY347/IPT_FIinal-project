@@ -1,0 +1,34 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button class="back-button" (click)="goBack()" aria-label="Back">
+        <ion-icon name="chevron-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Brain Dump</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="brain-dump-content">
+  <div class="container">
+    <p class="subheading">Empty Your Mind...</p>
+
+    <ion-textarea
+      class="thoughts-input"
+      [(ngModel)]="thoughts"
+      [autoGrow]="false"
+      placeholder="Need to finish report...&#10;feeling overwhelmed today...&#10;remember to buy milk...&#10;plan weekend trip..."
+      rows="8"
+    ></ion-textarea>
+
+    <ion-button
+      expand="block"
+      shape="round"
+      class="clear-button"
+      (click)="clearMind()"
+      type="button"
+    >
+      Clear Your Mind
+    </ion-button>
+  </div>
+</ion-content>

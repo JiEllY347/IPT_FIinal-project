@@ -1,0 +1,124 @@
+<ion-content class="home-content" [fullscreen]="true">
+  <div class="header">
+    <div class="logo">
+      <div class="heart-icon-wrapper">
+        <img src="assets/img/greeyn.png" class="greeyn-logo" />
+      </div>
+      <h2>GENTLEMIND</h2>
+    </div>
+  </div>
+
+  <div
+    class="quote-box"
+    [ngClass]="slideDirection"
+    (touchstart)="onTouchStart($event)"
+    (touchend)="onTouchEnd($event)"
+  >
+    <div class="quote-content">
+      <p class="quote-mark">“</p>
+      <h3>{{ quote.content }}</h3>
+      <p class="quote-author">— {{ quote.author }}</p>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card" routerLink="/journal">
+      <ion-icon name="book-outline"></ion-icon>
+      <h4>Journal</h4>
+      <p>Express Your Thoughts</p>
+    </div>
+
+    <div class="card" routerLink="/breathing">
+      <ion-icon src="assets/icon/wind.svg"></ion-icon>
+      <h4>Breathing</h4>
+      <p>Calm Your Mind</p>
+    </div>
+
+    <div class="card" routerLink="/mood">
+      <ng-container *ngIf="latestMood; else defaultMoodIcon">
+        <div class="mood-output">
+          <span class="mood-emoji">{{ latestMood.emoji }}</span>
+        </div>
+      </ng-container>
+
+      <ng-template #defaultMoodIcon>
+        <ion-icon src="assets/icon/smile.svg"></ion-icon>
+      </ng-template>
+
+      <h4>Mood Tracker</h4>
+      <p>{{ latestMood ? latestMood.label : 'Log Your Emotions' }}</p>
+    </div>
+  </div>
+
+  <h1 class="home-title">HOME</h1>
+
+  <div class="section">
+    <div class="section-header">
+      <h3>Self-Care Activities</h3>
+      <span routerLink="/activities">See All</span>
+    </div>
+
+    <p class="subtitle">Boost Your Mental Well Being</p>
+
+    <div class="activities">
+      <div class="activity-card">
+        <div class="art art-stretch" routerLink="/gentlestretch">
+          <img src="assets/img/Stretching.png" alt="Gentle Stretching" />
+        </div>
+        <h4>Gentle Stretching</h4>
+      </div>
+
+      <div class="activity-card">
+        <div class="art art-mind" routerLink="/mindfact">
+          <img src="assets/img/Earth.png" alt="Mind Fest" />
+        </div>
+        <h4>Mind Fact</h4>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <button
+      class="nav-item"
+      routerLink="/home"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      aria-label="Home"
+      type="button"
+    >
+      <ion-icon name="home-outline"></ion-icon>
+      <span>Home</span>
+    </button>
+
+    <button
+      class="nav-item"
+      routerLink="/journal"
+      routerLinkActive="active"
+      aria-label="Journal"
+      type="button"
+    >
+      <ion-icon name="book-outline"></ion-icon>
+      <span>Journal</span>
+    </button>
+
+    <button
+      class="nav-item"
+      aria-label="Relax"
+      type="button"
+      routerLink="/relax"
+    >
+      <ion-icon src="assets/icon/lotus.svg"></ion-icon>
+      <span>Relax</span>
+    </button>
+
+    <button
+      class="nav-item"
+      aria-label="Profile"
+      type="button"
+      routerLink="/profile"
+    >
+      <ion-icon name="person-outline"></ion-icon>
+      <span>Profile</span>
+    </button>
+  </div>
+</ion-content>

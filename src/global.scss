@@ -1,0 +1,191 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+@import "@ionic/angular/css/palettes/dark.class.css";
+/* @import '@ionic/angular/css/palettes/dark.system.css'; */
+
+:root {
+  color-scheme: light;
+}
+
+html.dark,
+body.dark {
+  color-scheme: dark;
+  background: #070b07;
+  color: #f4f9ec;
+}
+
+html.dark ion-app,
+html.dark ion-content,
+body.dark ion-app,
+body.dark ion-content,
+html.dark ion-content.journal-page,
+body.dark ion-content.journal-page,
+html.dark ion-content.relax-page,
+body.dark ion-content.relax-page {
+  background: #070b07 !important;
+  color: #f4f9ec !important;
+}
+
+body.dark ion-content.journal-page,
+html.dark ion-content.journal-page,
+body.dark ion-content.relax-page,
+html.dark ion-content.relax-page {
+  --background: #070b07 !important;
+}
+
+body.dark .bottom-nav,
+html.dark .bottom-nav {
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+
+body.dark .nav-item,
+html.dark .nav-item {
+  color: #ffffff !important;
+}
+
+body.dark .nav-item.active,
+html.dark .nav-item.active {
+  background: #ffffff !important;
+  color: #0b0b0b !important;
+}
+
+body.dark .nav-item.active ion-icon,
+body.dark .nav-item.active span,
+html.dark .nav-item.active ion-icon,
+html.dark .nav-item.active span {
+  color: #0b0b0b !important;
+}
+
+body.dark .journal-search,
+html.dark .journal-search {
+  --background: #0f190f;
+  --color: #d9ead6;
+  --placeholder-color: #95b191;
+}
+
+body.dark .entry-item,
+body.dark .hero-card,
+body.dark .page-shell,
+body.dark .card,
+body.dark .profile-content::part(background),
+body.dark .header,
+body.dark .body,
+body.dark .section,
+body.dark .quote-box,
+body.dark .home-content,
+body.dark .activity-card,
+body.dark .reminder-card,
+body.dark .illustration-wrap,
+body.dark .top-bar,
+body.dark .hero-text,
+body.dark .exercise-panel,
+body.dark .exercise-card,
+body.dark .sound-item,
+body.dark .sound-name,
+body.dark .play-badge,
+html.dark .entry-item,
+html.dark .hero-card,
+html.dark .page-shell,
+html.dark .card,
+html.dark .profile-content::part(background),
+html.dark .header,
+html.dark .body,
+html.dark .section,
+html.dark .quote-box,
+html.dark .home-content,
+html.dark .activity-card,
+html.dark .reminder-card,
+html.dark .illustration-wrap,
+html.dark .top-bar,
+html.dark .hero-text,
+html.dark .exercise-panel,
+html.dark .exercise-card,
+html.dark .sound-item,
+html.dark .sound-name,
+html.dark .play-badge {
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+body.dark .home-content,
+html.dark .home-content {
+  --background: #0b160f;
+}
+
+body.dark .entry-date,
+body.dark .entry-preview,
+body.dark .row-text,
+body.dark .reminder-text,
+body.dark .section-title,
+body.dark .section-label,
+body.dark .home-title,
+body.dark .section-header h3,
+body.dark .section-header span,
+body.dark .hero-text,
+body.dark .title,
+body.dark .sound-name,
+html.dark .entry-date,
+html.dark .entry-preview,
+html.dark .row-text,
+html.dark .reminder-text,
+html.dark .section-title,
+html.dark .section-label,
+html.dark .home-title,
+html.dark .section-header h3,
+html.dark .section-header span,
+html.dark .hero-text,
+html.dark .title,
+html.dark .sound-name {
+  color: #e2f1d4 !important;
+}
+
+body.dark h1,
+body.dark h2,
+body.dark h3,
+body.dark h4,
+body.dark p,
+body.dark span,
+body.dark div,
+body.dark button,
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4,
+html.dark p,
+html.dark span,
+html.dark div,
+html.dark button {
+  color: #f4f9ec !important;
+}

@@ -1,0 +1,158 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="gm-toolbar">
+    <ion-buttons slot="start">
+      <ion-button fill="clear" (click)="goBack()">
+        <ion-icon name="chevron-back-outline"></ion-icon>
+        <ion-title>About Me</ion-title>
+        <span></span>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="gm-content">
+  <main class="app">
+    <header class="header">
+      <h1 class="brand">GentleMind</h1>
+      <p class="tagline">Your personal wellness space</p>
+    </header>
+
+    <section class="card quote-card">
+      <div class="sparkle">✨</div>
+      <p class="quote">
+        "You don't need to be perfect,<br />
+        You just need to be better than<br />
+        yesterday"
+      </p>
+    </section>
+
+    <section class="card profile-card">
+      <div class="avatar-wrap">
+        <button class="avatar" type="button" aria-label="Upload photo">
+          <img
+            *ngIf="avatarSrc; else avatarPlaceholder"
+            [src]="avatarSrc"
+            alt="Profile photo"
+          />
+          <ng-template #avatarPlaceholder>
+            <ion-icon name="camera-outline" class="avatar-icon"></ion-icon>
+          </ng-template>
+        </button>
+
+        <label class="avatar-badge" for="avatarInput" aria-label="Change photo">
+          <ion-icon name="camera-outline"></ion-icon>
+        </label>
+
+        <input
+          id="avatarInput"
+          type="file"
+          accept="image/*"
+          hidden
+          (change)="onAvatarChange($event)"
+        />
+      </div>
+
+      <div class="row">
+        <h2 class="section-title">About Me</h2>
+
+        <button
+          class="icon-btn"
+          type="button"
+          aria-label="Edit about me"
+          (click)="startEditAbout()"
+        >
+          <ion-icon name="create-outline"></ion-icon>
+        </button>
+      </div>
+
+      <div class="pill" *ngIf="!editingAbout">{{ aboutText }}</div>
+
+      <div class="edit-wrap" *ngIf="editingAbout">
+        <ion-input
+          class="pill"
+          [(ngModel)]="aboutDraft"
+          placeholder="Write something about you..."
+        ></ion-input>
+
+        <div class="edit-actions">
+          <button
+            class="action-btn cancel"
+            type="button"
+            (click)="cancelAbout()"
+          >
+            <ion-icon name="close-outline"></ion-icon>
+            Cancel
+          </button>
+
+          <button class="action-btn save" type="button" (click)="saveAbout()">
+            Save
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card list-card">
+      <div class="row">
+        <h2 class="section-title">
+          <span class="title-icon">🎯</span> My Goals
+        </h2>
+      </div>
+
+      <ul class="items">
+        <li *ngFor="let item of goals; let i = index">
+          <span>{{ item }}</span>
+          <button
+            class="remove"
+            type="button"
+            aria-label="Remove goal"
+            (click)="removeItem('goals', i)"
+          >
+            <ion-icon name="close-outline"></ion-icon>
+          </button>
+        </li>
+      </ul>
+
+      <form class="add-row" (ngSubmit)="addItem('goals')">
+        <ion-input
+          class="pill input"
+          [(ngModel)]="newGoal"
+          name="newGoal"
+          placeholder="Add a new goal..."
+        ></ion-input>
+        <button type="submit" class="add-btn">+ Add</button>
+      </form>
+    </section>
+
+    <section class="card list-card">
+      <div class="row">
+        <h2 class="section-title">
+          <span class="title-icon">💚</span> Things I Love
+        </h2>
+      </div>
+
+      <ul class="items">
+        <li *ngFor="let item of loves; let i = index">
+          <span>{{ item }}</span>
+          <button
+            class="remove"
+            type="button"
+            aria-label="Remove love"
+            (click)="removeItem('loves', i)"
+          >
+            <ion-icon name="close-outline"></ion-icon>
+          </button>
+        </li>
+      </ul>
+
+      <form class="add-row" (ngSubmit)="addItem('loves')">
+        <ion-input
+          class="pill input"
+          [(ngModel)]="newLove"
+          name="newLove"
+          placeholder="Add something you love..."
+        ></ion-input>
+        <button type="submit" class="add-btn">+ Add</button>
+      </form>
+    </section>
+  </main>
+</ion-content>

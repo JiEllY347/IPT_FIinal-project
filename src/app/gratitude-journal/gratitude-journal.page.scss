@@ -1,0 +1,159 @@
+.gratitude-bg {
+  --background: #728c5a;
+}
+
+.page {
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 7rem;
+  min-height: 100%;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+
+  .back-btn {
+    background: transparent;
+    border: 0;
+    padding: 0.25rem;
+    margin-left: -0.25rem;
+    color: #03310f;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+
+    ion-icon {
+      font-size: 1.5rem;
+    }
+
+    &:active {
+      opacity: 0.6;
+    }
+  }
+
+  .brand {
+    color: #3f6b4a;
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+}
+
+.page-title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: #2c3e2f;
+  margin: 0 0 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.entries {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.entry-card {
+  background: #eaf1b1;
+  border-radius: 1rem;
+  padding: 0.875rem 1rem;
+  box-shadow: 0 2px 10px -4px rgba(60, 80, 60, 0.18);
+
+  .entry-date {
+    font-size: 0.75rem;
+    color: #7a8a7c;
+    margin: 0 0 0.25rem;
+  }
+
+  .entry-title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #2c3e2f;
+    margin: 0;
+    line-height: 1.35;
+  }
+
+  .entry-body {
+    font-size: 0.875rem;
+    color: rgba(44, 62, 47, 0.8);
+    margin: 0.375rem 0 0;
+    line-height: 1.5;
+  }
+}
+
+.add-fab {
+  --background: #3f6b4a;
+  --background-activated: #335a3d;
+  --color: #ffffff;
+  --box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.sheet {
+  padding: 1.5rem 1.5rem 2rem;
+  background: #fdfdfb;
+  height: 100%;
+
+  .sheet-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+
+    h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #2c3e2f;
+      margin: 0;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: 0;
+      color: #7a8a7c;
+      font-size: 1.25rem;
+      display: flex;
+    }
+  }
+
+  .sheet-input,
+  .sheet-textarea {
+    width: 100%;
+    background: #eef2ea;
+    border: 0;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    color: #2c3e2f;
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+    outline: none;
+    font-family: inherit;
+
+    &::placeholder {
+      color: #7a8a7c;
+    }
+  }
+
+  .sheet-textarea {
+    resize: none;
+    margin-bottom: 1rem;
+  }
+
+  .save-btn {
+    width: 100%;
+    background: #3f6b4a;
+    color: #fff;
+    border: 0;
+    border-radius: 0.75rem;
+    padding: 0.875rem;
+    font-weight: 600;
+    font-size: 1rem;
+
+    &:active {
+      opacity: 0.8;
+    }
+  }
+}

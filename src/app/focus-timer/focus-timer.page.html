@@ -1,0 +1,73 @@
+<ion-content [fullscreen]="true" class="focus-bg">
+  <div class="page">
+    <button class="back-btn" aria-label="Back" type="button" (click)="goBack()">
+      <ion-icon name="chevron-back"></ion-icon>
+    </button>
+
+    <h1 class="title">Focus Timer</h1>
+
+    <div class="timer-wrap">
+      <svg [attr.width]="size" [attr.height]="size" class="ring">
+        <circle
+          [attr.cx]="size / 2"
+          [attr.cy]="size / 2"
+          [attr.r]="radius"
+          class="ring-track"
+          [attr.stroke-width]="stroke"
+          fill="none"
+        ></circle>
+
+        <circle
+          [attr.cx]="size / 2"
+          [attr.cy]="size / 2"
+          [attr.r]="radius"
+          class="ring-progress"
+          [attr.stroke-width]="stroke"
+          fill="none"
+          stroke-linecap="round"
+          [attr.stroke-dasharray]="circumference"
+          [attr.stroke-dashoffset]="dashOffset"
+        ></circle>
+      </svg>
+
+      <div class="time-label">{{ timeLabel }}</div>
+    </div>
+
+    <div class="labels">
+      <h2>GentleMind</h2>
+      <p>Focus Session</p>
+    </div>
+
+    <div class="actions">
+      <button
+        class="btn btn-outline"
+        type="button"
+        (click)="start()"
+        [disabled]="running"
+      >
+        Start
+      </button>
+      <button
+        class="btn btn-solid"
+        type="button"
+        (click)="pause()"
+        [disabled]="!running"
+      >
+        Pause
+      </button>
+    </div>
+
+    <div class="presets">
+      <button
+        *ngFor="let m of presets"
+        class="preset"
+        [class.active]="m === selected"
+        type="button"
+        (click)="selectPreset(m)"
+      >
+        <span class="preset-num">{{ m }}</span>
+        <span class="preset-unit">mins</span>
+      </button>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,113 @@
+<ion-content [fullscreen]="true" class="journal-page">
+  <div class="page-shell">
+    <div class="top-bar">
+      <button class="back-btn" aria-label="Back" routerLink="/home">
+        <ion-icon name="chevron-back-outline"></ion-icon>
+      </button>
+      <div class="title">Journal</div>
+      <div class="top-spacer"></div>
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-icon-wrap">
+        <ion-icon name="book-outline"></ion-icon>
+      </div>
+
+      <div class="hero-text">
+        Write down your thoughts and feelings to process them and release what's
+        on your mind.
+      </div>
+    </div>
+
+    <ion-searchbar
+      class="journal-search"
+      placeholder="Search journal entries"
+      [(ngModel)]="searchTerm"
+      [showCancelButton]="'never'"
+    ></ion-searchbar>
+
+    <div class="section-title">Past Journal Entries</div>
+
+    <!-- ✅ SCROLLABLE CONTAINER -->
+    <div class="entry-scroll">
+      <div class="entry-list">
+        <div class="empty-state" *ngIf="filteredEntries.length === 0">
+          No notes yet. Tap the + button to add your first journal note.
+        </div>
+
+        <div class="entry-item" *ngFor="let entry of filteredEntries">
+          <div class="entry-date">{{ formatDay(entry.date) }}</div>
+          <div class="entry-preview">{{ entry.note }}</div>
+
+          <button
+            class="entry-delete-btn"
+            (click)="deleteNote(entry.id)"
+            type="button"
+          >
+            <ion-icon name="trash-outline"></ion-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ FLOATING BUTTONS -->
+  <button class="floating-plus" (click)="openNewNote()" type="button">
+    <ion-icon name="add"></ion-icon>
+  </button>
+
+  <div class="floating-audio" *ngIf="currentSrc" (click)="toggleAudio()">
+    <ion-icon [name]="isPlaying ? 'pause' : 'play'"></ion-icon>
+  </div>
+
+  <!-- MODAL -->
+  <div class="new-entry-modal" *ngIf="showNewEntry">
+    <div class="new-entry-card">
+      <div class="new-entry-header">
+        <div>New note</div>
+        <button class="close-btn" (click)="closeNewNote()">
+          <ion-icon name="close-outline"></ion-icon>
+        </button>
+      </div>
+
+      <textarea
+        [(ngModel)]="newNote"
+        placeholder="Write your thoughts here..."
+      ></textarea>
+
+      <div class="new-entry-actions">
+        <button class="btn secondary" (click)="closeNewNote()">Cancel</button>
+        <button
+          class="btn primary"
+          [disabled]="!newNote.trim()"
+          (click)="saveNote()"
+        >
+          Save
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <div class="bottom-nav">
+    <button class="nav-item" routerLink="/home">
+      <ion-icon name="home-outline"></ion-icon>
+      <span>Home</span>
+    </button>
+
+    <button class="nav-item active" routerLink="/journal">
+      <ion-icon name="book-outline"></ion-icon>
+      <span>Journal</span>
+    </button>
+
+    <button class="nav-item" routerLink="/relax">
+      <ion-icon src="assets/icon/lotus.svg"></ion-icon>
+      <span>Relax</span>
+    </button>
+
+    <button class="nav-item" routerLink="/profile">
+      <ion-icon name="person-outline"></ion-icon>
+      <span>Profile</span>
+    </button>
+  </div>
+</ion-content>

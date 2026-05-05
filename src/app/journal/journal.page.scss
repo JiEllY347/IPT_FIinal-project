@@ -1,0 +1,461 @@
+/* ============================================
+   Modern Android (Material 3) – Journal Page
+   (exactly matches the redesigned Home page)
+   ============================================ */
+
+ion-content.journal-page {
+  --background: #728c5a;
+  font-family:
+    "Roboto",
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+.page-shell {
+  min-height: 100%;
+  padding: 0 16px 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ---------- Top bar (identical to Home header) ---------- */
+.top-bar {
+  height: 56px;
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  align-items: center;
+  background: #f4f9e9;
+  margin: 0 -16px 6px;
+  padding: 0 14px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.back-btn {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: #3a4b2d;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.back-btn:active {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.back-btn ion-icon {
+  font-size: 24px;
+}
+
+.title {
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #3a4b2d;
+  line-height: 1;
+}
+
+.top-spacer {
+  width: 36px;
+  height: 36px;
+}
+
+/* ---------- Hero card (sky – same pattern as Home quote box) ---------- */
+.hero-card {
+  position: relative;
+  height: 120px;
+  border-radius: 28px;
+  margin: 8px 0 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 12px;
+  z-index: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("/assets/img/sky1.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -1;
+    animation: heroBgFloat 6s ease-in-out infinite;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.18);
+    z-index: -1;
+  }
+}
+
+@keyframes heroBgFloat {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.hero-icon-wrap {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 6px;
+}
+
+.hero-icon-wrap ion-icon {
+  font-size: 38px;
+  color: #173055;
+}
+
+.hero-text {
+  width: 100%;
+  text-align: center;
+  color: #fff;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  font-weight: 600;
+  padding: 0 12px;
+  white-space: normal;
+}
+
+/* ---------- Search bar (Material elevated) ---------- */
+.journal-search {
+  --background: #ffffff;
+  --border-radius: 16px;
+  --box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  --placeholder-color: #8c9aa3;
+  --icon-color: #8c9aa3;
+  --color: #24343c;
+  height: 40px;
+  padding: 0;
+  margin: 0 0 16px;
+}
+
+.journal-search::part(container) {
+  min-height: 40px;
+  border-radius: 16px;
+}
+
+/* ---------- Section title ---------- */
+.section-title {
+  color: #edf4f4;
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  margin: 0 0 12px 4px;
+}
+
+/* ---------- Entry cards (elevated surfaces) ---------- */
+.entry-scroll {
+  max-height: 340px;
+  overflow-y: auto;
+  padding-right: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.entry-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.entry-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+}
+
+.entry-list {
+  padding-left: 0;
+}
+
+.empty-state {
+  color: rgba(237, 244, 244, 0.9);
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+.entry-item {
+  position: relative;
+  margin-bottom: 12px;
+  max-width: 100%;
+  padding: 16px 44px 16px 16px;
+  border-radius: 18px;
+  background: #f4f9e9; /* same light surface as cards */
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  border: none;
+}
+
+.entry-date {
+  color: #3a4b2d;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.entry-preview {
+  color: #2e3d26;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: pre-wrap;
+}
+
+.entry-delete-btn {
+  position: absolute;
+  top: 12px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: rgba(222, 71, 84, 0.1);
+  color: #de4754;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.entry-delete-btn:active {
+  background: rgba(222, 71, 84, 0.2);
+}
+
+/* ---------- Floating action button (primary green) ---------- */
+.floating-plus {
+  position: fixed !important;
+  right: 16px;
+  bottom: 96px;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: #728c5a;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  z-index: 1000;
+  border: none;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s;
+}
+
+.floating-plus:active {
+  background: #5f7950;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.floating-plus ion-icon {
+  font-size: 28px;
+}
+
+.floating-audio {
+  position: fixed !important;
+  right: 16px;
+  bottom: 168px;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #273042;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  z-index: 999;
+  cursor: pointer;
+}
+
+.floating-audio ion-icon {
+  font-size: 24px;
+}
+
+/* ---------- New entry modal (modern slide‑up) ---------- */
+.new-entry-modal {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 50;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.new-entry-card {
+  width: 100%;
+  max-width: 440px;
+  background: #f7f8fa;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.2s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.new-entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  font-weight: 700;
+  color: #233047;
+  font-size: 1.1rem;
+}
+
+.close-btn {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  color: #233047;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.close-btn:active {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.new-entry-card textarea {
+  width: 100%;
+  min-height: 150px;
+  border: 1px solid rgba(33, 56, 77, 0.16);
+  border-radius: 18px;
+  padding: 14px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  resize: vertical;
+  color: #1f3246;
+  background: #fff;
+  outline: none;
+  font-family: inherit;
+}
+
+.new-entry-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.btn {
+  border: 0;
+  border-radius: 14px;
+  min-height: 44px;
+  padding: 0 20px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.btn.primary {
+  background: #728c5a;
+  color: #fff;
+}
+
+.btn.primary:disabled {
+  background: #c3d3b3;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: default;
+}
+
+.btn.secondary {
+  background: #edf1f4;
+  color: #19314f;
+}
+
+.btn.secondary:active {
+  background: #dce2e8;
+}
+
+/* ---------- Bottom navigation (exact copy of Home) ---------- */
+.bottom-nav {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 64px;
+  background: #f4f9e9;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.1);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  padding: 6px 14px 10px;
+  z-index: 10;
+}
+
+.nav-item {
+  border: 0;
+  background: transparent;
+  color: #3a4b2d;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 6px 0;
+  border-radius: 12px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+  cursor: pointer;
+}
+
+.nav-item ion-icon {
+  font-size: 24px;
+}
+
+.nav-item span {
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.nav-item.active {
+  background: #728c5a;
+  color: #fff;
+}
+
+.nav-item.active ion-icon,
+.nav-item.active span {
+  color: #fff;
+}

@@ -1,0 +1,457 @@
+/* ============================================
+   Modern Android (Material 3) – Profile Page
+   (matches redesigned Home, Journal, Relax)
+   INCLUDES IMAGE VISIBILITY FIX
+   ============================================ */
+
+:host {
+  display: block;
+  min-height: 100vh;
+  font-family:
+    "Roboto",
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+.profile-content {
+  width: 100%;
+  min-height: 100vh;
+  --background: #728c5a;
+  --overflow: hidden;
+  margin: 0;
+  padding-bottom: 90px;
+}
+
+.profile-content::part(background) {
+  background: #728c5a;
+}
+
+/* ---------- Top bar (identical to other pages) ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  background: #f4f9e9;
+  min-height: 56px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  border-bottom: none;
+
+  .icon-btn {
+    background: transparent;
+    border: none;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    color: #3a4b2d;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    justify-content: center;
+    transition: background 0.2s;
+
+    &:active {
+      background: rgba(0, 0, 0, 0.05);
+    }
+
+    ion-icon {
+      font-size: 24px;
+    }
+  }
+
+  .title {
+    flex: 1;
+    margin: 0;
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #3a4b2d;
+    line-height: 1;
+  }
+
+  .spacer {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* ---------- Main content area (EXTRA BOTTOM SPACE FOR IMAGE) ---------- */
+.body {
+  padding: 20px 16px 140px; /* increased to keep image above the nav */
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* ---------- Cards (modern elevated surfaces) ---------- */
+.card {
+  background: #f4f9e9;
+  border-radius: 20px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  border: none;
+}
+
+.identity-card {
+  padding: 16px 16px 14px;
+  margin-top: 6px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 36px;
+  padding: 6px 0;
+}
+
+.row-text {
+  font-size: 0.95rem;
+  color: #27311f;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.quote {
+  font-style: italic;
+}
+
+.mood-emoji {
+  font-size: 1rem;
+}
+
+.divider {
+  height: 1px;
+  background: rgba(55, 72, 42, 0.15);
+  opacity: 0.7;
+  margin: 2px 0;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 16px;
+  line-height: 1;
+  border: 1px solid rgba(61, 79, 42, 0.16);
+}
+
+.avatar--peach {
+  background: #f2c6a3;
+}
+
+.avatar--mint {
+  background: #dfeebf;
+}
+
+/* ---------- Section labels ---------- */
+.section-label {
+  margin: 20px 2px 10px;
+  color: #edf4f4;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.more-label {
+  margin-top: 24px;
+}
+
+/* ---------- Theme toggle buttons ---------- */
+.theme-options {
+  display: flex;
+  gap: 12px;
+  margin: 12px 0 0;
+}
+
+.theme-button {
+  flex: 1;
+  min-height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.12);
+  color: #f9f3e1;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition:
+    background 0.18s,
+    color 0.18s,
+    border-color 0.18s;
+}
+
+.theme-button.active {
+  background: #f9e400;
+  color: #0b1007;
+  border-color: transparent;
+}
+
+/* ---------- Daily reminder card ---------- */
+.reminder-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 16px 14px;
+}
+
+.mascot {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #d9e7b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px rgba(70, 90, 48, 0.08);
+}
+
+.reminder-text {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #27311f;
+  font-style: italic;
+}
+
+/* ---------- Menu card ---------- */
+.menu-card {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 16px;
+  border: none;
+  background: transparent;
+  color: #27311f;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s;
+
+  &:active {
+    background: rgba(0, 0, 0, 0.03);
+  }
+}
+
+.menu-item ion-icon {
+  font-size: 20px;
+  color: #3a4b2d;
+}
+
+.menu-label {
+  flex: 1;
+  margin: 0 8px;
+  font-size: 0.95rem;
+}
+
+.chevron {
+  font-size: 18px !important;
+  color: rgba(32, 42, 23, 0.5) !important;
+}
+
+.menu-card .divider {
+  margin: 0 16px;
+}
+
+/* ---------- Decorative scene & image (FULLY VISIBLE NOW) ---------- */
+.scene {
+  position: relative;
+  margin: 0 -16px 0;
+  overflow: hidden;
+  transform: translateY(0) scale(1); /* no negative offset, no scaling down */
+  transform-origin: top center;
+  height: auto;
+}
+
+.scene img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* (Preserved original decorative elements, if they exist in your HTML) */
+.scene-blob {
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  bottom: 0;
+  top: 10px;
+  background: #d5e3bd;
+  border-top-left-radius: 95px 56px;
+  border-top-right-radius: 95px 56px;
+  border-bottom-left-radius: 18px;
+  border-bottom-right-radius: 18px;
+}
+
+.sun {
+  position: absolute;
+  left: 9px;
+  top: 36px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(191, 214, 149, 0.95);
+  opacity: 0.8;
+}
+
+.birds {
+  position: absolute;
+  left: 14px;
+  top: 56px;
+  font-size: 12px;
+  color: #7f9d6b;
+  opacity: 0.95;
+  transform: rotate(-8deg);
+}
+
+.window {
+  position: absolute;
+  left: 50%;
+  top: 34px;
+  transform: translateX(-50%);
+  width: 56px;
+  height: 76px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #ecf7ff 0%, #d9edf6 100%);
+  box-shadow: inset 0 0 0 2px rgba(64, 89, 58, 0.16);
+  overflow: hidden;
+}
+
+.window span {
+  position: absolute;
+  background: rgba(89, 123, 149, 0.35);
+}
+
+.window span:nth-child(1) {
+  left: 18px;
+  top: 0;
+  width: 2px;
+  height: 100%;
+}
+
+.window span:nth-child(2) {
+  top: 37px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+}
+
+.window span:nth-child(3) {
+  left: 34px;
+  top: 0;
+  width: 2px;
+  height: 100%;
+}
+
+.plant {
+  position: absolute;
+  right: 20px;
+  top: 78px;
+  font-size: 18px;
+  transform: rotate(-8deg);
+}
+
+.couch {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  width: 126px;
+  height: 60px;
+}
+
+.table {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  width: 65px;
+  height: 22px;
+  background: #8f6a43;
+  border-radius: 2px;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.08);
+}
+
+.person {
+  position: absolute;
+  bottom: 20px;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.person-left {
+  left: 12px;
+  transform: rotate(-8deg);
+}
+
+.person-center {
+  left: 46px;
+}
+
+.person-right {
+  right: 10px;
+  transform: rotate(3deg);
+}
+
+/* ---------- Bottom navigation (exact copy of other pages) ---------- */
+.bottom-nav {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 64px;
+  background: #f4f9e9;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.1);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  padding: 6px 14px 10px;
+  z-index: 10;
+}
+
+.nav-item {
+  border: 0;
+  background: transparent;
+  color: #3a4b2d;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 6px 0;
+  border-radius: 12px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+  cursor: pointer;
+
+  ion-icon {
+    font-size: 24px;
+  }
+
+  span {
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+
+  &.active {
+    background: #728c5a;
+    color: #fff;
+
+    ion-icon,
+    span {
+      color: #fff;
+    }
+  }
+}

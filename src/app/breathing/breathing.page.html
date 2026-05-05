@@ -1,0 +1,60 @@
+<ion-content [fullscreen]="true">
+  <div class="gm-bg"></div>
+  <div class="gm-overlay"></div>
+
+  <div class="gm-shell">
+    <header class="gm-header">
+      <button
+        class="gm-back"
+        aria-label="Back"
+        (click)="goBack()"
+        type="button"
+      >
+        <ion-icon name="arrow-back-outline"></ion-icon>
+        <span>Back</span>
+      </button>
+
+      <div class="gm-logo">
+        <img src="assets/img/greeyn.png" class="gm-logo-img" />
+        <span>GentleMind</span>
+      </div>
+
+      <button class="gm-menu-btn" aria-label="Menu">
+        <ion-icon name="menu-outline"></ion-icon>
+      </button>
+    </header>
+
+    <section class="gm-title-wrap">
+      <h1 class="gm-title">Breathing Exercise</h1>
+      <p class="gm-subtitle">Find your calm</p>
+    </section>
+
+    <section class="gm-circle-wrap">
+      <div class="gm-circle" [style.transform]="'scale(' + circleScale + ')'">
+        <div class="gm-circle-inner">
+          <div class="gm-phase">{{ currentPhase.label }}</div>
+          <div class="gm-time">{{ formatTime(elapsed) }}</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gm-steps">
+      <div
+        class="gm-step"
+        *ngFor="let p of phases; let i = index"
+        [class.active]="i === phaseIdx"
+      >
+        <span class="step-label">
+          {{ p.key === 'inhale' ? 'Breathe in...' : p.key === 'exhale' ?
+          'Breathe out...' : 'Pause and hold...' }}
+        </span>
+
+        <span class="step-secs" *ngIf="p.key !== 'hold'">
+          {{ p.seconds }} seconds
+        </span>
+      </div>
+    </section>
+
+    <button class="gm-finish" (click)="finish()">Finish</button>
+  </div>
+</ion-content>

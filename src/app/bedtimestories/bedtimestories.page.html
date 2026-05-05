@@ -1,0 +1,57 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="bedtime-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button
+        defaultHref="/"
+        icon="chevron-back"
+        text=""
+      ></ion-back-button>
+    </ion-buttons>
+    <ion-title>Bedtime Stories</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="bedtime-content">
+  <div class="hero">
+    <img
+      src="assets/img/Bedtime-Stories-for-Children.jpg"
+      alt="Drift into Sleep"
+    />
+    <h2>Drift into Sleep</h2>
+  </div>
+
+  <div class="dots">
+    <span class="dot active"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+  </div>
+
+  <ion-list lines="none" class="story-list">
+    <ion-item *ngFor="let s of stories" class="story-card">
+      <ion-thumbnail slot="start">
+        <img [src]="s.img" [alt]="s.title" />
+      </ion-thumbnail>
+
+      <ion-label>
+        <h3>{{ s.title }}</h3>
+        <p class="subtitle">{{ s.subtitle }}</p>
+        <p class="duration">{{ s.duration }}</p>
+      </ion-label>
+
+      <ion-button
+        slot="end"
+        shape="round"
+        class="play-btn"
+        (click)="togglePlay(s)"
+        [attr.aria-label]="(playingTitle === s.title ? 'Pause ' : 'Play ') + s.title"
+        type="button"
+      >
+        <ion-icon
+          slot="icon-only"
+          [name]="playingTitle === s.title ? 'pause' : 'play'"
+        ></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-list>
+</ion-content>

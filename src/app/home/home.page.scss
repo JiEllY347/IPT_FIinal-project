@@ -1,0 +1,355 @@
+/* ============================================
+   Modern Android (Material 3) – Home Page
+   ============================================ */
+
+/* Global font reset for the entire page */
+.home-content {
+  --background: #728c5a;
+  --padding-bottom: 80px;
+  font-family:
+    "Roboto",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- Top bar ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  background: #f4f9e9; /* lighter surface */
+  min-height: 56px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+
+  .logo {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+
+    .heart-icon-wrapper {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      .greeyn-logo {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #3a4b2d;
+      letter-spacing: 0.5px;
+    }
+  }
+}
+
+/* ---------- Quote box (sky card) ---------- */
+.quote-box {
+  width: calc(100% - 32px);
+  margin: 16px auto 0;
+  border-radius: 24px;
+  min-height: 120px;
+  padding: 24px 20px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+  touch-action: pan-y;
+  z-index: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("/assets/img/sky1.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -2;
+    animation: floatClouds 7s ease-in-out infinite;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.22);
+    z-index: -1;
+  }
+
+  &.left {
+    transform: translateX(-12px);
+    opacity: 0.95;
+  }
+  &.right {
+    transform: translateX(12px);
+    opacity: 0.95;
+  }
+
+  .quote-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .quote-mark {
+    margin: 0 0 4px;
+    font-size: 2rem;
+    line-height: 1;
+    color: #fff;
+    font-weight: 700;
+  }
+
+  h3 {
+    margin: 4px 0 0;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .quote-author {
+    margin: 8px 0 0;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-style: italic;
+  }
+}
+
+@keyframes floatClouds {
+  0% {
+    transform: scale(1) translateY(0);
+  }
+  50% {
+    transform: scale(1.03) translateY(-6px);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ---------- Feature cards ---------- */
+.cards {
+  display: flex;
+  gap: 12px;
+  margin: 16px 16px 0;
+  padding: 0;
+
+  .card {
+    flex: 1;
+    background: #f4f9e9;
+    border-radius: 20px;
+    padding: 16px 8px 12px;
+    text-align: center;
+    min-height: 112px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+
+    ion-icon {
+      font-size: 28px;
+      color: #4caf93; /* secondary accent */
+      margin-bottom: 6px;
+    }
+
+    h4 {
+      margin: 4px 0 2px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #041631;
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.7rem;
+      line-height: 1.3;
+      color: #6d6d6d;
+    }
+  }
+}
+
+/* Mood tracker special styling (if emoji) */
+.mood-output {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+}
+
+.mood-emoji {
+  font-size: 28px;
+  line-height: 1;
+}
+
+/* ---------- Section title ---------- */
+.home-title {
+  display: block !important;
+  color: #edf4f4 !important;
+  font-size: 2rem !important;
+  font-weight: 700 !important;
+  margin: 20px 0 12px 16px !important;
+  letter-spacing: 0.3px;
+  text-shadow: none !important; /* clean, no shadow */
+}
+
+/* ---------- Self-care section ---------- */
+.section {
+  background: linear-gradient(
+    135deg,
+    #1b3a1a 0%,
+    #b5c98f 100%
+  ); /* smoother gradient */
+  margin: 0 16px;
+  padding: 20px 16px 18px;
+  border-radius: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  color: #fff;
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    span {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
+      cursor: pointer;
+    }
+  }
+
+  .subtitle {
+    margin: 4px 0 16px;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .activities {
+    display: flex;
+    gap: 12px;
+
+    .activity-card {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 18px;
+      padding: 0 0 10px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+
+      .art {
+        height: 120px;
+        border-radius: 14px 14px 0 0;
+        background: #ffffff;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        img {
+          width: 80%;
+          height: 80%;
+          object-fit: contain;
+        }
+      }
+
+      .art-stretch {
+        background:
+          radial-gradient(circle at 30% 45%, #ffcf4d 0 10%, transparent 11%),
+          radial-gradient(circle at 68% 45%, #e76f51 0 10%, transparent 11%),
+          linear-gradient(135deg, #ffefe0 0%, #d7f5f1 100%);
+      }
+
+      .art-mind {
+        background:
+          radial-gradient(circle at 50% 35%, #89f0a5 0 13%, transparent 14%),
+          radial-gradient(circle at 50% 35%, #f0c36a 0 20%, transparent 21%),
+          linear-gradient(135deg, #e9fff6 0%, #d6eaff 100%);
+      }
+
+      h4 {
+        margin: 10px 0 4px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: #222;
+      }
+    }
+  }
+}
+
+/* ---------- Bottom navigation ---------- */
+.bottom-nav {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 64px;
+  background: #f4f9e9;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.1);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  padding: 6px 14px 10px;
+}
+
+.nav-item {
+  border: 0;
+  background: transparent;
+  color: #3a4b2d;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 6px 0;
+  border-radius: 12px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+
+  ion-icon {
+    font-size: 24px;
+  }
+
+  span {
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+
+  &.active {
+    background: #728c5a; /* primary */
+    color: #fff;
+
+    ion-icon,
+    span {
+      color: #fff;
+    }
+  }
+}

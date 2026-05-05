@@ -1,0 +1,133 @@
+<ion-content [fullscreen]="true" class="profile-content">
+  <div class="page-shell">
+    <!-- Header -->
+    <div class="header">
+      <button class="icon-btn" aria-label="Back">
+        <ion-icon name="chevron-back-outline"></ion-icon>
+      </button>
+      <h1 class="title">Profile</h1>
+      <span class="spacer"></span>
+    </div>
+
+    <!-- Main body -->
+    <div class="body">
+      <!-- Identity card -->
+      <div class="card identity-card">
+        <div class="row">
+          <span class="avatar avatar--peach">👩</span>
+          <span class="row-text">{{ user.name }}</span>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="row">
+          <span class="avatar avatar--mint">🫶</span>
+          <span class="row-text">
+            {{ user.mood }} <span class="mood-emoji"></span>
+          </span>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="row">
+          <span class="avatar avatar--mint">💬</span>
+          <span class="row-text quote">"{{ user.quote }}"</span>
+        </div>
+      </div>
+
+      <!-- Daily reminder -->
+      <p class="section-label">Daily Reminder:</p>
+
+      <div class="card reminder-card">
+        <span class="mascot">🐥</span>
+        <p class="reminder-text">"{{ reminder }}"</p>
+      </div>
+
+      <!-- More -->
+      <p class="section-label more-label">More</p>
+
+      <ul class="card menu-card">
+        <li *ngFor="let item of menu; let last = last">
+          <button class="menu-item" (click)="onMenuClick(item)">
+            <ion-icon [name]="item.icon"></ion-icon>
+            <span class="menu-label">
+              {{ item.label }}
+              <small *ngIf="item.action === 'theme'"
+                >({{ currentThemeLabel }})</small
+              >
+            </span>
+            <ion-icon name="chevron-forward-outline" class="chevron"></ion-icon>
+          </button>
+          <div class="divider" *ngIf="!last"></div>
+        </li>
+      </ul>
+
+      <div class="theme-options" *ngIf="showThemeOptions">
+        <button
+          class="theme-button"
+          [class.active]="themeService.isDark()"
+          (click)="setTheme('dark')"
+          type="button"
+        >
+          Dark mode
+        </button>
+        <button
+          class="theme-button"
+          [class.active]="!themeService.isDark()"
+          (click)="setTheme('light')"
+          type="button"
+        >
+          Light mode
+        </button>
+      </div>
+
+      <div class="scene" aria-hidden="true"></div>
+      <img src="assets/img/ssd.png" alt="img" />
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <button
+      class="nav-item"
+      routerLink="/home"
+      routerLinkActive="active"
+      aria-label="Home"
+      type="button"
+    >
+      <ion-icon name="home-outline"></ion-icon>
+      <span>Home</span>
+    </button>
+
+    <button
+      class="nav-item"
+      routerLink="/journal"
+      routerLinkActive="active"
+      aria-label="Journal"
+      type="button"
+    >
+      <ion-icon name="book-outline"></ion-icon>
+      <span>Journal</span>
+    </button>
+
+    <button
+      class="nav-item"
+      aria-label="Relax"
+      type="button"
+      routerLink="/relax"
+    >
+      <ion-icon src="assets/icon/lotus.svg"></ion-icon>
+      <span>Relax</span>
+    </button>
+
+    <button
+      class="nav-item active"
+      aria-label="Profile"
+      type="button"
+      routerLink="/profile"
+      routerLinkActive="active"
+    >
+      <ion-icon name="person-outline"></ion-icon>
+      <span>Profile</span>
+    </button>
+  </div>
+</ion-content>
