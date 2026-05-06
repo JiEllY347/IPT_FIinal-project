@@ -1,13 +1,19 @@
 <ion-content class="home-content" [fullscreen]="true">
+  <!-- ── Header ── -->
   <div class="header">
     <div class="logo">
       <div class="heart-icon-wrapper">
-        <img src="assets/img/greeyn.png" class="greeyn-logo" />
+        <img
+          src="assets/img/greeyn.png"
+          class="greeyn-logo"
+          alt="Gentlemind logo"
+        />
       </div>
       <h2>GENTLEMIND</h2>
     </div>
   </div>
 
+  <!-- ── Quote box ── -->
   <div
     class="quote-box"
     [ngClass]="slideDirection"
@@ -15,12 +21,13 @@
     (touchend)="onTouchEnd($event)"
   >
     <div class="quote-content">
-      <p class="quote-mark">“</p>
+      <p class="quote-mark">"</p>
       <h3>{{ quote.content }}</h3>
       <p class="quote-author">— {{ quote.author }}</p>
     </div>
   </div>
 
+  <!-- ── Feature cards ── -->
   <div class="cards">
     <div class="card" routerLink="/journal">
       <ion-icon name="book-outline"></ion-icon>
@@ -40,18 +47,18 @@
           <span class="mood-emoji">{{ latestMood.emoji }}</span>
         </div>
       </ng-container>
-
       <ng-template #defaultMoodIcon>
         <ion-icon src="assets/icon/smile.svg"></ion-icon>
       </ng-template>
-
       <h4>Mood Tracker</h4>
       <p>{{ latestMood ? latestMood.label : 'Log Your Emotions' }}</p>
     </div>
   </div>
 
+  <!-- ── Section title ── -->
   <h1 class="home-title">HOME</h1>
 
+  <!-- ── Self-care section ── -->
   <div class="section">
     <div class="section-header">
       <h3>Self-Care Activities</h3>
@@ -70,13 +77,14 @@
 
       <div class="activity-card">
         <div class="art art-mind" routerLink="/mindfact">
-          <img src="assets/img/Earth.png" alt="Mind Fest" />
+          <img src="assets/img/Earth.png" alt="Mind Fact" />
         </div>
         <h4>Mind Fact</h4>
       </div>
     </div>
   </div>
 
+  <!-- ── Bottom nav ── -->
   <div class="bottom-nav">
     <button
       class="nav-item"
@@ -103,9 +111,9 @@
 
     <button
       class="nav-item"
+      routerLink="/relax"
       aria-label="Relax"
       type="button"
-      routerLink="/relax"
     >
       <ion-icon src="assets/icon/lotus.svg"></ion-icon>
       <span>Relax</span>
@@ -113,9 +121,9 @@
 
     <button
       class="nav-item"
+      routerLink="/profile"
       aria-label="Profile"
       type="button"
-      routerLink="/profile"
     >
       <ion-icon name="person-outline"></ion-icon>
       <span>Profile</span>

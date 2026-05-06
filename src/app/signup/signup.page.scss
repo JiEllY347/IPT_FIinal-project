@@ -1,6 +1,15 @@
+/* ============================================
+   Modern Android (Material 3) – Create Account
+   (matches redesigned app UI)
+   ============================================ */
+
 .gentle-bg {
   --background: #173b24;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family:
+    "Roboto",
+    system-ui,
+    -apple-system,
+    sans-serif;
 }
 
 .screen {
@@ -12,24 +21,25 @@
     radial-gradient(
       circle at 20% 20%,
       rgba(184, 219, 145, 0.35),
-      transparent 25%
+      transparent 35%
     ),
     radial-gradient(
       circle at 90% 20%,
       rgba(110, 157, 85, 0.35),
-      transparent 28%
+      transparent 40%
     ),
     linear-gradient(135deg, #214f2f, #89a764 55%, #cadf90);
 }
 
+/* ---------- Logo & Brand ---------- */
 .brand {
   text-align: center;
-  margin-bottom: 34px;
+  margin-bottom: 32px;
 }
 
 .logo {
-  width: 96px;
-  height: 96px;
+  width: 100px;
+  height: 100px;
   margin: 0 auto;
   border-radius: 50%;
   background: rgba(5, 48, 22, 0.94);
@@ -48,18 +58,20 @@
 
 .brand h1 {
   margin: 12px 0 4px;
-  font-size: 42px;
+  font-size: 2.5rem;
   color: #ffffff;
   font-weight: 700;
+  text-shadow: none;
 }
 
 .brand p {
   margin: 0;
   color: #d8dfc5;
-  font-size: 17px;
-  font-family: Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
 }
 
+/* ---------- Card ---------- */
 .card {
   background: linear-gradient(
     180deg,
@@ -68,115 +80,128 @@
     rgba(214, 229, 151, 0.95) 100%
   );
   border-radius: 28px;
-  padding: 26px 20px;
-  box-shadow: 12px 10px 24px rgba(0, 0, 0, 0.35);
+  padding: 28px 24px;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
   color: #ffffff;
 }
 
 .card h2 {
   text-align: center;
-  color: #e5e4b7;
+  color: #f2f0cf;
   margin: 0;
-  font-size: 24px;
-  font-family: Arial, sans-serif;
-  text-shadow: 0 1px 5px rgba(255, 255, 255, 0.35);
+  font-size: 1.6rem;
+  font-weight: 600;
+  text-shadow: none;
 }
 
 .subtitle {
   text-align: center;
-  color: #d8dfc5;
-  font-size: 16px;
+  color: #dce5c0;
+  font-size: 0.95rem;
   margin: 8px 0 24px;
-  font-family: Arial, sans-serif;
 }
 
+/* ---------- Input fields ---------- */
 ion-item {
-  --background: #f7f7f7;
-  --border-radius: 14px;
-  --padding-start: 14px;
-  --inner-padding-end: 14px;
-  margin-bottom: 14px;
+  --background: #ffffff;
+  --border-radius: 12px;
+  --padding-start: 16px;
+  --inner-padding-end: 16px;
+  margin-bottom: 12px;
   border: none;
-  border-radius: 14px;
-  color: #17311d;
-  font-family: Arial, sans-serif;
+  border-radius: 12px;
+  color: #1b2e1a;
+  font-family: inherit;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.2s;
+}
+
+ion-item.ion-focused {
+  box-shadow: 0 0 0 2px rgba(114, 140, 90, 0.3);
 }
 
 ion-input {
-  --placeholder-color: #777777;
+  --placeholder-color: #999999;
   --placeholder-opacity: 1;
   color: #000000;
+  font-size: 0.95rem;
 }
 
 ion-icon {
   color: #17311d;
-  font-size: 24px;
+  font-size: 22px;
 }
 
+/* ---------- Create account button ---------- */
 .create-btn {
   margin-top: 8px;
-  height: 64px;
-  --border-radius: 18px;
-  --background: #072f1b;
+  height: 56px;
+  --border-radius: 14px;
+  --background: #728c5a;
   --color: #ffffff;
-  --box-shadow: 0 2px 3px rgba(0, 0, 0, 0.2);
-  font-size: 24px;
+  --box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  font-size: 1.1rem;
   font-weight: 700;
   text-transform: none;
-  font-family: Arial, sans-serif;
+  font-family: inherit;
+  letter-spacing: 0.3px;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s;
 }
 
+.create-btn:active {
+  --background: #5f7950;
+  --box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.create-btn[disabled] {
+  opacity: 0.5;
+  --background: #7a9270;
+  --box-shadow: none;
+}
+
+/* ---------- Error message ---------- */
+.error-message {
+  color: #ff6b6b;
+  background: rgba(0, 0, 0, 0.5);
+  font-size: 0.85rem;
+  padding: 6px 12px;
+  border-radius: 28px;
+  margin: 6px 0 0;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* ---------- Login link ---------- */
 .login-text {
   text-align: center;
-  color: #17311d;
-  font-family: Arial, sans-serif;
-  font-size: 16px;
-  font-weight: 700;
-  margin-top: 24px;
+  color: #14311e;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-top: 20px;
 }
 
 .login-text a {
   color: #062113;
-  font-weight: 800;
+  font-weight: 700;
   text-decoration: underline;
 }
 
+/* ---------- Quote ---------- */
 .quote {
   text-align: center;
-  margin-top: 34px;
-  color: #17311d;
-  font-size: 22px;
+  margin-top: 30px;
+  color: #0c2a15;
+  font-size: 1.2rem;
   font-style: italic;
+  font-weight: 500;
 }
 
+/* ---------- Responsive ---------- */
 @media (min-width: 600px) {
   .screen {
     max-width: 430px;
     margin: auto;
   }
-}
-/* Error message styling */
-.error-message {
-  color: #ff6b6b;
-  background: rgba(0, 0, 0, 0.6);
-  font-size: 0.8rem;
-  padding: 6px 12px;
-  border-radius: 28px;
-  margin: 6px 0 0;
-  text-align: center;
-  font-family: Arial, sans-serif;
-}
-
-/* Disabled button styling */
-.create-btn[disabled] {
-  opacity: 0.6;
-  cursor: not-allowed;
-  --background: #072f1b;
-  --box-shadow: none;
-  transform: none;
-}
-
-.create-btn[disabled]:active {
-  transform: none;
-  --background: #072f1b;
 }
